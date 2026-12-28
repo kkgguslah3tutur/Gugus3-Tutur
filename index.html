@@ -239,7 +239,7 @@ nav>a,nav .dd>button{display:block;padding:14px;border-radius:0;font-weight:700;
 <section id="media"><h2>Media pembelajaran</h2><div class="grid" id="m"></div></section>
 <section id="pelayanan"><h2>Pusat pelayanan</h2><details id="ajukan"><summary class="btn">Ajukan permohonan</summary>
 <form id="f">
-<label>Nama pemohon<input required id="nama" autocomplete="name"></label>
+<label>Nama pemohon<input required id="pemohon" autocomplete="name"></label>
 <label>Nama lembaga<input required id="lbg"></label>
 <label>Jenis pengajuan<select id="jenis"><option>Surat keterangan</option><option>Surat rekomendasi</option><option>Surat tugas</option><option>Surat undangan</option><option>Konsultasi administrasi</option><option>Perangkat ajar</option><option>Media pembelajaran</option><option>Pendampingan atau narasumber</option><option>Bantuan teknis</option><option>Lainnya</option></select></label>
 <label>Keperluan<textarea required id="perlu" rows="3"></textarea></label>
@@ -255,6 +255,53 @@ nav>a,nav .dd>button{display:block;padding:14px;border-radius:0;font-weight:700;
 <div class="grid" id="stat"></div><div class="bars" id="bars"></div>
 <div class="wide"><table><thead><tr><th>Judul konten</th><th>Jenis</th></tr></thead><tbody id="tb"><tr><td>Agenda pertemuan rutin</td><td>Agenda</td></tr></tbody></table></div><br>
 <form id="add"><input required id="judul" placeholder="Judul konten baru"><button class="btn">Tambah konten</button></form></section>
+<style>
+#umpan{scroll-margin-top:80px}
+.ub{max-width:640px;margin:auto;background:#fff;color:#14233f;border-radius:15px;overflow:hidden;box-shadow:0 12px 30px #0a2a5e22}
+.ub h2{background:#0A2A5E;color:#fff;padding:16px 20px;margin:0;font-size:22px}.ub h2::after{display:none}
+.ub form{padding:20px}
+.ub label{display:block;font-weight:600;font-size:14px}
+.ub input,.ub select,.ub textarea{background:#fff;color:#14233f;border:1px solid #cfc8b8}
+.ub button{width:100%;border:0;border-radius:10px;padding:13px;background:#f4c542;color:#0A2A5E;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #a8821d}
+.ub button:disabled{opacity:.7;cursor:wait}
+#ubst{margin-top:12px;font-weight:700;text-align:center}
+.g3btn{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:40;width:76px;height:76px;border-radius:50%;border:3px solid #fff;background:#f4c542;color:#0A2A5E;font-weight:800;font-size:11px;line-height:1.25;cursor:pointer;box-shadow:0 8px 20px #0006}
+.g3{position:fixed;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:min(350px,calc(100vw - 24px));height:min(450px,calc(100vh - 100px));height:min(450px,calc(100dvh - 90px));display:flex;flex-direction:column;background:#fff;color:#14233f;border-radius:15px;overflow:hidden;box-shadow:0 20px 50px #0008}
+.g3[hidden]{display:none}
+.g3 header{display:flex;justify-content:space-between;align-items:center;background:#0A2A5E;color:#fff;padding:10px 14px;font-weight:700;font-size:14px}
+.g3 button{font:600 12px system-ui,sans-serif;cursor:pointer;border:1px solid #cfc8b8;background:#fff;color:#14233f;border-radius:20px;padding:5px 9px;white-space:nowrap}
+.g3 header button{background:none;border:0;color:#fff;font-size:18px}
+.g3 nav.lg,.g3 .qk{all:unset;display:flex;gap:5px;overflow-x:auto;padding:7px;flex:none}
+.g3 .lg button[aria-pressed=true]{background:#f4c542;border-color:#f4c542}
+.g3 .log{flex:1;overflow-y:auto;background:#F9F5EC;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.g3 .m{max-width:85%;padding:8px 11px;border-radius:12px;background:#fff;align-self:flex-start;white-space:pre-line;overflow-wrap:anywhere;box-shadow:0 1px 3px #0002}
+.g3 .m.u{align-self:flex-end;background:#f4c542}
+.g3 .m a{color:#1d4e89;font-weight:700}
+.g3 form{display:flex;gap:6px;padding:8px}
+.g3 form input{flex:1;min-width:0;margin:0;background:#fff;color:#14233f;border:1px solid #cfc8b8;font-size:16px}
+.g3btn{padding:0;width:72px;height:72px;border:3px solid #f4c542;background:#fff;box-shadow:0 0 0 4px #ffffffaa,0 10px 24px #0006}
+.g3btn img{display:block;width:100%;height:100%;border-radius:50%}
+.g3btn span{position:absolute;left:50%;bottom:-8px;translate:-50% 0;white-space:nowrap;background:#f4c542;color:#0A2A5E;border-radius:20px;padding:2px 9px;font-size:10px;font-weight:800;box-shadow:0 2px 6px #0004}
+.g3btn[hidden]{display:none}
+.g3{border:1px solid #d9ac52;border-radius:18px}
+.g3 header{background:linear-gradient(135deg,#143d85,#0A2A5E);border-bottom:3px solid #f4c542}
+.g3 .who{display:flex;align-items:center;gap:10px}
+.g3 .who img{width:44px;height:44px;border-radius:50%;border:2px solid #f4c542}
+.g3 .who small{display:block;font-weight:500;font-size:11px;color:#8ff0ad}
+.g3 .m:not(.u){position:relative;margin-left:36px;max-width:80%;border-radius:4px 14px 14px 14px}
+.g3 .m:not(.u)::before{content:"";position:absolute;left:-36px;top:0;width:28px;height:28px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2732%27%20fill%3D%27%23dbe7fb%27/%3E%3Cpath%20d%3D%27M10%2056c2-13%2011-18%2022-18s20%205%2022%2018c-6%205-14%208-22%208s-16-3-22-8z%27%20fill%3D%27%230A2A5E%27/%3E%3Cpath%20d%3D%27M25%2039l7%2010%207-10-7-2z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M30%2044h4l2%2012-4%204-4-4z%27%20fill%3D%27%23f4c542%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2726%27%20r%3D%2713%27%20fill%3D%27%23f2bd93%27/%3E%3Cpath%20d%3D%27M19%2025c-1-13%208-17%2015-16s12%206%2011%2017c-5-2-9-5-11-9-4%205-9%207-15%208z%27%20fill%3D%27%232b1a12%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%2728%27%20r%3D%271.6%27%20fill%3D%27%232b1a12%27/%3E%3Ccircle%20cx%3D%2737%27%20cy%3D%2728%27%20r%3D%271.6%27%20fill%3D%27%232b1a12%27/%3E%3Cpath%20d%3D%27M28%2033q4%203%208%200%27%20fill%3D%27none%27%20stroke%3D%27%238a3f2c%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M17%2027C16%202%2048%202%2047%2027%27%20fill%3D%27none%27%20stroke%3D%27%2326324d%27%20stroke-width%3D%273.5%27/%3E%3Crect%20x%3D%2714%27%20y%3D%2723%27%20width%3D%277%27%20height%3D%2712%27%20rx%3D%273.5%27%20fill%3D%27%23f4c542%27/%3E%3Crect%20x%3D%2743%27%20y%3D%2723%27%20width%3D%277%27%20height%3D%2712%27%20rx%3D%273.5%27%20fill%3D%27%23f4c542%27/%3E%3Cpath%20d%3D%27M46%2034q-1%208-10%207%27%20fill%3D%27none%27%20stroke%3D%27%2326324d%27%20stroke-width%3D%272.2%27/%3E%3Crect%20x%3D%2732%27%20y%3D%2739%27%20width%3D%277%27%20height%3D%274.5%27%20rx%3D%272.2%27%20fill%3D%27%2326324d%27/%3E%3C/svg%3E") center/cover}
+.g3 .m.u{border-radius:14px 4px 14px 14px}
+</style>
+<section id="umpan"><div class="ub"><h2>Umpan Balik</h2>
+<form id="ubf">
+<label>Nama<input id="nama" name="nama" required maxlength="100"></label>
+<label>Asal Sekolah<input id="asal" name="asal" required maxlength="100"></label>
+<label>Kategori<select id="kategori" name="kategori"><option>Saran</option><option>Pertanyaan</option><option>Laporan Error</option><option>Pujian</option></select></label>
+<label>Isi Pesan<textarea id="pesan" name="pesan" rows="4" required maxlength="2000"></textarea></label>
+<button type="submit" id="kirim">KIRIM MASUKAN</button>
+<p id="ubst" role="status"></p>
+</form></div></section>
+
 <footer id="kontak">📞 Kontak KKG Guslah 3, Kecamatan Tutur<br><b>Sekretariat:</b> SDN Sumberpitu I, Dusun Dempok, Desa Sumberpitu, Kecamatan Tutur, Kabupaten Pasuruan
 <div class="sosmed"><a href="https://www.tiktok.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M14 3v12.5a4 4 0 11-4-4M14 4c.5 3 2.500 4.800 5.500 5"/></svg>TikTok</a><a href="https://www.youtube.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l6 3-6 3z" fill="#14233f"/></svg>YouTube</a></div>
 <div class="dev">Developer by Qboe_G3</div></footer>
@@ -326,7 +373,7 @@ const box=(t,h)=>`<div class="box"><h3>${t}</h3>${h}</div>`,ln=a=>a.map(([h,t])=
 const tick=el('tick','<b>Berita Terbaru</b><div><span>'+ln([['berita0','Pertemuan Rutin dan Kolaborasi Guru'],['berita1','Pengembangan Media Pembelajaran Digital'],['berita2','Workshop dan Berbagi Praktik Baik']])+'</span></div>');
 const p=el('portal'),a=el('side',box('Kalender '+now.toLocaleDateString('id-ID',{month:'long',year:'numeric'}),`<div class="cal">${days}</div>`)+box('Kategori',ln([['berita','Kegiatan KKG'],['prestasi','Prestasi'],['galeri','Galeri'],['unduhan','Unduhan']]))+box('Tautan cepat',ln([['lembaga','Info Lembaga'],['administrasi','Administrasi Kelas'],['media','Media Pembelajaran'],['pelayanan','Pelayanan']])));
 const main=el('main');main.append($('berita'));p.append(main,a);$('beranda').after(tick,p)})();
-$('f').onsubmit=e=>{e.preventDefault();const t=`Permohonan layanan KKG Guslah 3\nNama: ${$('nama').value}\nLembaga: ${$('lbg').value}\nPengajuan: ${$('jenis').value}\nKeperluan: ${$('perlu').value}`;const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';a.href='https://wa.me/6287754363646?text='+encodeURIComponent(t);a.textContent='Kirim lewat WhatsApp';$('st').replaceChildren('Belum terkirim. Tekan tombol berikut: ',a)};
+$('f').onsubmit=e=>{e.preventDefault();const t=`Permohonan layanan KKG Guslah 3\nNama: ${$('pemohon').value}\nLembaga: ${$('lbg').value}\nPengajuan: ${$('jenis').value}\nKeperluan: ${$('perlu').value}`;const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';a.href='https://wa.me/6287754363646?text='+encodeURIComponent(t);a.textContent='Kirim lewat WhatsApp';$('st').replaceChildren('Belum terkirim. Tekan tombol berikut: ',a)};
 $('add').onsubmit=e=>{e.preventDefault();const r=$('tb').insertRow();r.insertCell().textContent=$('judul').value;r.insertCell().textContent='Baru';e.target.reset()};
 document.querySelectorAll('.card').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');c.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg) translateY(-6px)`};c.onpointerleave=()=>c.style.transform=''});
 new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+e.target.id))),{rootMargin:'-30% 0px -60%'}).observe&&0;
@@ -351,6 +398,68 @@ const re=/[\p{Extended_Pictographic}\uFE0F]+\s*/gu;
 document.querySelectorAll('.card i').forEach(i=>{const k=K[i.textContent.replace('\uFE0F','')]||'f';i.innerHTML=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="${P[k]}"/></svg>`});
 const clean=n=>{const w=document.createTreeWalker(n,4);let t;while(t=w.nextNode())t.nodeValue=t.nodeValue.replace(re,'')};
 document.querySelectorAll('nav,#cards,footer,#u').forEach(clean)})();
+</script>
+<button class="g3btn" id="g3open" type="button"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2732%27%20fill%3D%27%23dbe7fb%27/%3E%3Cpath%20d%3D%27M10%2056c2-13%2011-18%2022-18s20%205%2022%2018c-6%205-14%208-22%208s-16-3-22-8z%27%20fill%3D%27%230A2A5E%27/%3E%3Cpath%20d%3D%27M25%2039l7%2010%207-10-7-2z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M30%2044h4l2%2012-4%204-4-4z%27%20fill%3D%27%23f4c542%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2726%27%20r%3D%2713%27%20fill%3D%27%23f2bd93%27/%3E%3Cpath%20d%3D%27M19%2025c-1-13%208-17%2015-16s12%206%2011%2017c-5-2-9-5-11-9-4%205-9%207-15%208z%27%20fill%3D%27%232b1a12%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%2728%27%20r%3D%271.6%27%20fill%3D%27%232b1a12%27/%3E%3Ccircle%20cx%3D%2737%27%20cy%3D%2728%27%20r%3D%271.6%27%20fill%3D%27%232b1a12%27/%3E%3Cpath%20d%3D%27M28%2033q4%203%208%200%27%20fill%3D%27none%27%20stroke%3D%27%238a3f2c%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M17%2027C16%202%2048%202%2047%2027%27%20fill%3D%27none%27%20stroke%3D%27%2326324d%27%20stroke-width%3D%273.5%27/%3E%3Crect%20x%3D%2714%27%20y%3D%2723%27%20width%3D%277%27%20height%3D%2712%27%20rx%3D%273.5%27%20fill%3D%27%23f4c542%27/%3E%3Crect%20x%3D%2743%27%20y%3D%2723%27%20width%3D%277%27%20height%3D%2712%27%20rx%3D%273.5%27%20fill%3D%27%23f4c542%27/%3E%3Cpath%20d%3D%27M46%2034q-1%208-10%207%27%20fill%3D%27none%27%20stroke%3D%27%2326324d%27%20stroke-width%3D%272.2%27/%3E%3Crect%20x%3D%2732%27%20y%3D%2739%27%20width%3D%277%27%20height%3D%274.5%27%20rx%3D%272.2%27%20fill%3D%27%2326324d%27/%3E%3C/svg%3E" alt=""><span>Tanya Cak G3</span></button>
+<div class="g3" id="g3" role="dialog" aria-label="CAK G3" hidden>
+<header><div class="who"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2732%27%20fill%3D%27%23dbe7fb%27/%3E%3Cpath%20d%3D%27M10%2056c2-13%2011-18%2022-18s20%205%2022%2018c-6%205-14%208-22%208s-16-3-22-8z%27%20fill%3D%27%230A2A5E%27/%3E%3Cpath%20d%3D%27M25%2039l7%2010%207-10-7-2z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M30%2044h4l2%2012-4%204-4-4z%27%20fill%3D%27%23f4c542%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2726%27%20r%3D%2713%27%20fill%3D%27%23f2bd93%27/%3E%3Cpath%20d%3D%27M19%2025c-1-13%208-17%2015-16s12%206%2011%2017c-5-2-9-5-11-9-4%205-9%207-15%208z%27%20fill%3D%27%232b1a12%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%2728%27%20r%3D%271.6%27%20fill%3D%27%232b1a12%27/%3E%3Ccircle%20cx%3D%2737%27%20cy%3D%2728%27%20r%3D%271.6%27%20fill%3D%27%232b1a12%27/%3E%3Cpath%20d%3D%27M28%2033q4%203%208%200%27%20fill%3D%27none%27%20stroke%3D%27%238a3f2c%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M17%2027C16%202%2048%202%2047%2027%27%20fill%3D%27none%27%20stroke%3D%27%2326324d%27%20stroke-width%3D%273.5%27/%3E%3Crect%20x%3D%2714%27%20y%3D%2723%27%20width%3D%277%27%20height%3D%2712%27%20rx%3D%273.5%27%20fill%3D%27%23f4c542%27/%3E%3Crect%20x%3D%2743%27%20y%3D%2723%27%20width%3D%277%27%20height%3D%2712%27%20rx%3D%273.5%27%20fill%3D%27%23f4c542%27/%3E%3Cpath%20d%3D%27M46%2034q-1%208-10%207%27%20fill%3D%27none%27%20stroke%3D%27%2326324d%27%20stroke-width%3D%272.2%27/%3E%3Crect%20x%3D%2732%27%20y%3D%2739%27%20width%3D%277%27%20height%3D%274.5%27%20rx%3D%272.2%27%20fill%3D%27%2326324d%27/%3E%3C/svg%3E" alt=""><div>CAK G3 - Asisten G3 Tutur<small>● Siap membantu</small></div></div><button type="button" id="g3x" aria-label="Tutup">✕</button></header>
+<nav class="lg" id="g3lg"></nav><div class="log" id="g3log" aria-live="polite"></div><div class="qk" id="g3qk"></div>
+<form id="g3f"><input id="g3in" autocomplete="off" aria-label="Pertanyaan" placeholder="Ketik pertanyaan..."><button>➤</button></form></div>
+
+<script>
+/* ===== UMPAN BALIK ===== */
+(()=>{const URL_GS='https://script.google.com/macros/s/AKfycbx-L63g2QdQ7HVPnvXeS_0jMfueFpwPlu3plTIvFClEgF1XVK066FP40_99WD-4dA2k0Q/exec';
+const f=document.getElementById('ubf'),b=document.getElementById('kirim'),st=document.getElementById('ubst');
+f.addEventListener('submit',async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(f));b.disabled=true;b.textContent='Mengirim...';st.textContent='';
+try{
+// text/plain: isi tetap JSON, tetapi tidak memicu preflight yang ditolak Apps Script
+const r=await fetch(URL_GS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(_){}
+if(!r.ok||/<html/i.test(t)||(j&&(j.result=='error'||j.status=='error'||j.success===false)))throw 0;
+f.reset();st.style.color='#157347';st.textContent='Terima kasih! Masukan Anda sudah masuk ke data kami!'}
+catch(_){st.style.color='#c0261c';st.textContent='Gagal kirim, coba lagi.'}
+b.disabled=false;b.textContent='KIRIM MASUKAN'})})();
+
+/* ===== TANYA CAK G3 ===== */
+(()=>{const $g=i=>document.getElementById(i),sek=typeof AWAL!='undefined'?AWAL:[];
+const daftar=sek.map(r=>'• '+r[0]).join('\n');
+const L=['id','jv','en','md'];
+// Urutan jawaban: [Indonesia, Jawa, English, Madura]. Kata kunci dipisah tanda |
+// daftar workshop diambil otomatis dari tabel Program Kerja
+const ws=[...document.querySelectorAll('#program tr')].map(r=>[...r.cells].map(c=>c.textContent.trim())).filter(c=>/workshop/i.test(c[0]+' '+c[1])).map(c=>'• '+c[0]+(c[2]&&c[2]!='-'?' ('+c[2]+')':'')).join('\n');
+const DB=[
+['profil|guslah|gugus|kkg|profile|who are you','KKG Guslah 3 adalah wadah kolaborasi dan pengembangan guru SD di Kecamatan Tutur, Kab. Pasuruan. Sekretariat di SDN Sumberpitu I.','KKG Guslah 3 iku panggonane guru SD se-Gugus 3 Tutur sinau bareng lan kerja bareng. Sekretariate neng SDN Sumberpitu I.','KKG Guslah 3 is a working group for elementary teachers in Tutur District, Pasuruan. Its office is at SDN Sumberpitu I.','KKG Guslah 3 paneka kennengnganna guru SD Gugus 3 Tutur ajar sareng. Sekretariatna e SDN Sumberpitu I.'],
+['info lembaga|lembaga|sekolah|school|list school|sd|sdn',`Ada ${sek.length} SD di data Guslah 3:\n${daftar}\nDetailnya ada di menu Info Lembaga.`,`Ana ${sek.length} SD neng data Guslah 3, Cak:\n${daftar}\nLengkape neng menu Info Lembaga.`,`There are ${sek.length} elementary schools:\n${daftar}\nSee the Info Lembaga menu.`,`Badha ${sek.length} SD e data Guslah 3:\n${daftar}\nLengkapna e menu Info Lembaga.`],
+['program kerja|program|kegiatan|pertemuan rutin|pertemuan kkg|pertemuan|meeting','Program Kerja KKG Guslah 3, termasuk pertemuan rutin, ada di tabel menu Program Kerja.','Program kerja lan pertemuan rutin iso sampean delok neng menu Program Kerja, Cak.','See the work programme and regular meetings in the Program Kerja menu.','Program kerja ban pertemuan rutin bisa eabas e menu Program Kerja.'],
+['administrasi|rpp|modul|perangkat|kls|kelas|administration','Buka menu Administrasi & Media, lalu pilih Kelas 1-6 untuk melihat mapel. File RPP/Modul Ajar belum ditautkan, jadi belum bisa diunduh.','Bukak menu Administrasi & Media, terus pilih Kelas 1-6. File RPP/Modul Ajar durung dipasang, dadi durung iso diunduh, Cak.','Open Administrasi & Media and choose Grade 1-6. Lesson plan files are not linked yet, so they cannot be downloaded.','Bukka’ menu Administrasi & Media, pileh Kelas 1-6. File RPP/Modul gi’ ta’ epasang, daddi gi’ ta’ bisa eundhu.'],
+['berita|agenda|pengumuman|news|announcement','Berita, agenda, dan prestasi ada di menu Berita & Agenda.','Kabar anyar, agenda, lan prestasi ana neng menu Berita & Agenda.','News, agenda and achievements are in the Berita & Agenda menu.','Berita, agenda ban prestasi badha e menu Berita & Agenda.'],
+['kontak|alamat|sekretariat|hubungi|contact|address|wa|whatsapp|telpon|telepon','Sekretariat: SDN Sumberpitu I, Dusun Dempok, Desa Sumberpitu, Kec. Tutur, Kab. Pasuruan.\nHubungi lewat tombol WhatsApp: {WA}','Sekretariat: SDN Sumberpitu I, Dusun Dempok, Desa Sumberpitu, Kec. Tutur, Pasuruan.\nMonggo hubungi liwat WhatsApp: {WA}','Office: SDN Sumberpitu I, Dempok, Sumberpitu Village, Tutur, Pasuruan.\nContact us on WhatsApp: {WA}','Sekretariat: SDN Sumberpitu I, Dusun Dempok, Desa Sumberpitu, Kec. Tutur, Pasuruan.\nHubungi lebat WhatsApp: {WA}'],
+['susu|milk|sapi','Tutur/Nongkojajar dikenal dengan peternakan sapi perah dan susu segar. Web ini belum memuat tempat pembeliannya.','Tutur-Nongkojajar kondhang karo sapi perah lan susu seger, Cak. Panggonan tukune durung ana neng web iki.','Tutur/Nongkojajar is known for dairy farming and fresh milk. Shops are not listed here yet.','Tutur-Nongkojajar kalonta sareng sapi perah ban susu seger. Kennengan melle gi’ ta’ badha.'],
+['durian','Info durian Tutur dan musim panennya belum dimuat di web ini.','Info duren Tutur lan musim panene durung ana neng web iki, Cak.','Information about Tutur durian and its harvest season is not on this website yet.','Info duren Tutur ban musim panenna gi’ ta’ badha e web paneka.'],
+['anggota|guru|teacher|anggota kkg|pengurus','Anggota KKG Guslah 3 adalah guru SD di Gugus 3. Pengurus ada di Struktur Pengurus, dan guru per kelas ada di Info Lembaga.','Anggotane yaiku guru-guru SD Gugus 3, Cak. Pengurus neng Struktur Pengurus, guru kelas neng Info Lembaga.','Members are elementary teachers of Cluster 3. See Struktur Pengurus and Info Lembaga.','Anggotana guru SD Gugus 3. Pengurus e Struktur Pengurus, guru kelas e Info Lembaga.'],
+['dokumen|permohonan|document|request','Untuk mengajukan permohonan: buka Pelayanan, tekan "Ajukan permohonan", isi form, lalu kirim lewat WhatsApp. File unduhan belum ditautkan.','Arep ngajukno permohonan: bukak Pelayanan, pencet "Ajukan permohonan", isi, terus kirim liwat WhatsApp. File unduhan durung ana.','To make a request: open Pelayanan, press "Ajukan permohonan", fill in the form and send it via WhatsApp. No downloadable files yet.','Mon ngajuagi permohonan: bukka’ Pelayanan, penneg "Ajukan permohonan", esse, teros kerem lebat WhatsApp. File unduhan gi’ ta’ badha.'],
+['halo|hai|hello|hi|hey|assalamualaikum|selamat pagi|selamat siang|selamat sore','Halo! Saya CAK G3. Silakan, mau tanya apa?','Halo Cak! Monggo, arep takon opo?','Hello! I am CAK G3. How can I help you?','Halo! Kaula CAK G3. Ngereng, atanya’a ponapa?'],
+['pusat unduhan|unduhan|unduh|download','Pusat Unduhan ada di menu Administrasi & Media, disediakan untuk dokumen PDF, Word, dan Excel. Saat ini file-nya belum ditautkan, jadi belum bisa diunduh.','Pusat Unduhan ana neng menu Administrasi & Media, kanggo file PDF, Word lan Excel. Saiki file-e durung dipasang, Cak.','The Download Center is in Administrasi & Media, for PDF, Word and Excel files. No files are linked yet.','Pusat Unduhan badha e menu Administrasi & Media, kaangguy file PDF, Word ban Excel. Sateya file-na gi’ ta’ epasang.'],
+['workshop|bimtek|pelatihan|training',ws?'Workshop di Program Kerja KKG Guslah 3:\n'+ws:'Jadwal workshop ada di menu Program Kerja.',ws?'Workshop neng Program Kerja KKG Guslah 3, Cak:\n'+ws:'Jadwal workshop ana neng menu Program Kerja.',ws?'Workshops in the KKG Guslah 3 work programme:\n'+ws:'See the Program Kerja menu for workshops.',ws?'Workshop e Program Kerja KKG Guslah 3:\n'+ws:'Jadwal workshop badha e menu Program Kerja.'],
+['media pembelajaran|media|bahan ajar|lkpd|powerpoint|game edukasi','Media Pembelajaran: PowerPoint, video, LKPD digital, game edukasi, media interaktif, dan bahan ajar kreatif. Lihat menu Administrasi & Media. File-nya belum ditautkan.','Media Pembelajaran: PowerPoint, video, LKPD digital, game edukasi lan bahan ajar. Delok neng menu Administrasi & Media. File-e durung dipasang, Cak.','Learning media: PowerPoint, videos, digital worksheets, educational games and teaching materials. See Administrasi & Media. No files are linked yet.','Media Pembelajaran: PowerPoint, video, LKPD digital, game edukasi ban bahan ajar. Abas menu Administrasi & Media. File-na gi’ ta’ epasang.'],
+// TAMBAH KATA KUNCI DI SINI, contoh:
+// ['apel|apple','Jawaban Indonesia','Jawaban Jawa','English answer','Jawaban Madura'],
+];
+const TAK=['Maaf, CAK G3 belum tahu. Silahkan tulis di Umpan Balik ya!','Ngapunten Cak, CAK G3 dereng ngertos. Monggo ditulis neng Umpan Balik nggih!',"Sorry, CAK G3 doesn't know yet. Please write in Feedback below!",'Nyoon sapora, CAK G3 gi’ ta’ oning. Tolong toles e Umpan Balik ghi!'];
+let bhs=0,manual=false;const riwayat=[{k:DB.findIndex(d=>d[0].startsWith('halo'))}];
+const ada=(t,k)=>new RegExp('(^|[^a-z0-9])'+k+'($|[^a-z0-9])').test(t);
+const cari=t=>{let n=-1,best=0;DB.forEach((d,i)=>{const s=d[0].split('|').reduce((a,k)=>a+(ada(t,k)?k.length+(d[0].startsWith('halo')?0:20):0),0);if(s>best){best=s;n=i}});return n};
+const deteksi=t=>{const p=a=>a.split('|').some(k=>ada(t,k));if(p('dimmah|berempah|kadi|ponapa'))return 3;if(p('opo|piye|sopo|neng endi|piro'))return 1;if(p('what|where|how|how much|who|hello'))return 2;if(p('apa|bagaimana|dimana|di mana|berapa'))return 0;return bhs};
+function gambar(ketik){const log=$g('g3log');log.textContent='';riwayat.forEach(m=>{const d=document.createElement('div');d.className='m'+(m.u?' u':'');
+if(m.u)d.textContent=m.u;else{const [a,b]=(m.k<0?TAK[bhs]:DB[m.k][bhs+1]).split('{WA}');d.append(a);if(b!==undefined){const l=document.createElement('a');l.href='https://wa.me/6287754363646';l.target='_blank';l.rel='noopener';l.textContent='Chat WhatsApp';d.append(l,b)}}log.append(d)});
+if(ketik){const d=document.createElement('div');d.className='m';d.textContent='CAK G3 sedang mengetik...';log.append(d)}log.scrollTop=log.scrollHeight;
+[...$g('g3lg').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==bhs))}
+function tanya(q){q=q.trim();if(!q)return;const t=q.toLowerCase();if(!manual)bhs=deteksi(t);riwayat.push({u:q});gambar(true);setTimeout(()=>{riwayat.push({k:cari(t)});gambar()},800)}
+const tombol=(wadah,teks,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=teks;b.onclick=fn;$g(wadah).append(b)};
+['🇮🇩 Indonesia','Jawa','🇬🇧 English','Madura'].forEach((n,i)=>tombol('g3lg',n,()=>{bhs=i;manual=true;gambar()}));
+['Profil','RPP Kls 1-6','Program Kerja','Pertemuan KKG','Berita & Agenda','Administrasi & Media','Pusat Unduhan','Workshop','Media Pembelajaran','Kontak'].forEach(n=>tombol('g3qk',n,()=>tanya(n)));
+const buka=v=>{$g('g3').hidden=!v;$g('g3open').hidden=v;if(v)gambar()};
+$g('g3open').onclick=()=>buka(true);$g('g3x').onclick=()=>buka(false);
+$g('g3f').onsubmit=e=>{e.preventDefault();tanya($g('g3in').value);$g('g3in').value=''}})();
 </script>
 </body>
 </html>
