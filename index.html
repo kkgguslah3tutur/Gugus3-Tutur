@@ -278,6 +278,18 @@ nav>a,nav .dd>button{display:block;padding:14px;border-radius:0;font-weight:700;
 .g3 .m.u{border-radius:14px 4px 14px 14px}
 </style>
 
+<section id="umpan"><div class="ub"><h2>Umpan Balik</h2>
+<form id="ubf">
+<label>Nama<input id="nama" name="nama" required maxlength="100"></label>
+<label>Asal Sekolah<input id="asal" name="asal" required maxlength="100"></label>
+<label>Kategori<select id="kategori" name="kategori"><option>Saran</option><option>Pertanyaan</option><option>Laporan Error</option><option>Pujian</option></select></label>
+<label>Isi Pesan<textarea id="pesan" name="pesan" rows="4" required maxlength="2000"></textarea></label>
+<button type="submit" id="kirim">KIRIM MASUKAN</button>
+<p id="ubst" role="status"></p>
+<p class="catatan">Masukan yang disetujui admin akan ditampilkan beserta nama dan asal sekolah.</p></form></div>
+<div class="duo"><div class="ub"><h2>Komentar Pengunjung</h2><div class="isi" id="komen">Memuat komentar...</div></div>
+<div class="ub"><h2>Insight Pengunjung</h2><div class="isi"><div class="angka" id="angka">Memuat data...</div><div id="kat"></div></div></div></div></section>
+
 <footer id="kontak">📞 Kontak KKG Guslah 3, Kecamatan Tutur<br><b>Sekretariat:</b> SDN Sumberpitu I, Dusun Dempok, Desa Sumberpitu, Kecamatan Tutur, Kabupaten Pasuruan
 <div class="sosmed"><a href="https://www.tiktok.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M14 3v12.5a4 4 0 11-4-4M14 4c.5 3 2.500 4.800 5.500 5"/></svg>TikTok</a><a href="https://www.youtube.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l6 3-6 3z" fill="#14233f"/></svg>YouTube</a></div>
 <div class="dev">Developer by Qboe_G3</div></footer>
@@ -403,7 +415,7 @@ const DB=[
 // TAMBAH KATA KUNCI DI SINI, contoh:
 // ['apel|apple','Jawaban Indonesia','Jawaban Jawa','English answer','Jawaban Madura'],
 ];
-const TAK=['Maaf, CAK G3 belum tahu. Silakan tanyakan ke sekretariat lewat menu Kontak atau tombol WhatsApp.','Ngapunten Cak, CAK G3 dereng ngertos. Monggo takon neng sekretariat liwat menu Kontak utawa WhatsApp.','Sorry, CAK G3 does not know yet. Please ask the office via the Kontak menu or WhatsApp.','Nyoon sapora, CAK G3 gi’ ta’ oning. Ngereng tanya’agi ka sekretariat lebat menu Kontak otabi WhatsApp.'];
+const TAK=['Maaf, CAK G3 belum tahu. Silahkan tulis di Umpan Balik ya!','Ngapunten Cak, CAK G3 dereng ngertos. Monggo ditulis neng Umpan Balik nggih!',"Sorry, CAK G3 doesn't know yet. Please write in Feedback below!",'Nyoon sapora, CAK G3 gi’ ta’ oning. Tolong toles e Umpan Balik ghi!'];
 let bhs=0,manual=false;const riwayat=[{k:DB.findIndex(d=>d[0].startsWith('halo'))}];
 const ada=(t,k)=>new RegExp('(^|[^a-z0-9])'+k+'($|[^a-z0-9])').test(t);
 const cari=t=>{let n=-1,best=0;DB.forEach((d,i)=>{const s=d[0].split('|').reduce((a,k)=>a+(ada(t,k)?k.length+(d[0].startsWith('halo')?0:20):0),0);if(s>best){best=s;n=i}});return n};
@@ -435,6 +447,63 @@ if(file.startsWith('http')){const id=file.split('/video/')[1].split('?')[0];c.in
 m.onerror=()=>{const d=document.createElement('div');d.className='slot';d.textContent='Belum ada file: '+file;m.replaceWith(d)};
 m.src=file;c.append(m,b);gl.append(c)};
 FOTO.forEach(x=>kotak('img',x));VIDEO.forEach(x=>kotak('video',x))})();
+</script>
+<style>
+#umpan{scroll-margin-top:80px}
+.ub{max-width:640px;margin:auto;background:#fff;color:#14233f;border-radius:15px;overflow:hidden;box-shadow:0 12px 30px #0a2a5e22}
+.ub h2{background:#0A2A5E;color:#fff;padding:16px 20px;margin:0;font-size:22px}.ub h2::after{display:none}
+.ub form{padding:20px}
+.ub label{display:block;font-weight:600;font-size:14px}
+.ub input,.ub select,.ub textarea{background:#fff;color:#14233f;border:1px solid #cfc8b8}
+.ub button{width:100%;border:0;border-radius:10px;padding:13px;background:#f4c542;color:#0A2A5E;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #a8821d}
+.ub button:disabled{opacity:.7;cursor:wait}
+#ubst{margin-top:12px;font-weight:700;text-align:center}
+#umpan>.ub{max-width:1000px}
+</style>
+<script>
+/* ===== UMPAN BALIK ===== */
+(()=>{const URL_GS='https://script.google.com/macros/s/AKfycbx-L63g2QdQ7HVPnvXeS_0jMfueFpwPlu3plTIvFClEgF1XVK066FP40_99WD-4dA2k0Q/exec';
+const f=document.getElementById('ubf'),b=document.getElementById('kirim'),st=document.getElementById('ubst');
+f.addEventListener('submit',async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(f));b.disabled=true;b.textContent='Mengirim...';st.textContent='';
+try{
+// text/plain: isi tetap JSON, tetapi tidak memicu preflight yang ditolak Apps Script
+const r=await fetch(URL_GS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(_){}
+if(!r.ok||/<html/i.test(t)||(j&&(j.result=='error'||j.status=='error'||j.success===false)))throw 0;
+f.reset();st.style.color='#157347';st.textContent='Terima kasih! Masukan Anda sudah masuk ke data kami!'}
+catch(_){st.style.color='#c0261c';st.textContent='Gagal kirim, coba lagi.'}
+b.disabled=false;b.textContent='KIRIM MASUKAN'})})();
+
+</script>
+<style>
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;max-width:1000px;margin:24px auto 0}
+.duo .ub{width:100%;margin:0}
+@media(max-width:800px){.duo{grid-template-columns:1fr}}
+.catatan{font-size:12px;color:#56627a;margin-top:10px}
+.ub .isi{padding:20px}
+#komen{max-height:420px;overflow:auto}
+.kom{border-bottom:1px solid #e6e1d5;padding:10px 0;overflow-wrap:anywhere}
+.kom small{display:block;color:#56627a}
+.kom .balas{margin-top:6px;padding:8px 10px;background:#F9F5EC;border-left:3px solid #f4c542;border-radius:6px}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.angka div{background:#0A2A5E;color:#fff;border-radius:10px;padding:12px;text-align:center;font-size:12px}
+.angka strong{display:block;font-size:26px;color:#f4c542}
+.kbar{margin-top:12px;font-size:13px}.kbar i{display:block;height:8px;border-radius:4px;background:#f4c542}
+</style>
+<script>
+/* ===== KOMENTAR & INSIGHT (dari Google Sheet lewat Apps Script) ===== */
+(async()=>{const URL_GS='https://script.google.com/macros/s/AKfycbx-L63g2QdQ7HVPnvXeS_0jMfueFpwPlu3plTIvFClEgF1XVK066FP40_99WD-4dA2k0Q/exec';
+const q=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);e.className=c||'';if(x!=null)e.textContent=x;return e};
+const hari=new Date().toDateString();let sudah=false;try{sudah=localStorage.getItem('g3hit')==hari}catch(_){}
+try{const j=await(await fetch(URL_GS+'?hit='+(sudah?0:1)+'&t='+Date.now())).json();if(!j.insight)throw 0;
+try{localStorage.setItem('g3hit',hari)}catch(_){}
+const k=q('komen');k.textContent=j.komen.length?'':'Belum ada komentar yang ditampilkan.';
+j.komen.forEach(c=>{const d=el('div','kom');d.append(el('b','',c.nama),el('small','',[c.asal,c.kategori,c.tanggal].join(' · ')),el('p','',c.pesan));if(c.balasan)d.append(el('p','balas','Admin: '+c.balasan));k.append(d)});
+const i=j.insight,a=q('angka');a.textContent='';
+[['Total kunjungan',i.total],['Hari ini',i.hariIni],['Bulan ini',i.bulanIni],['Total masukan',i.masukan]].forEach(([n,v])=>{const d=el('div','',n);d.prepend(el('strong','',v));a.append(d)});
+const max=Math.max(1,...Object.values(i.kategori));
+Object.entries(i.kategori).forEach(([n,v])=>{const d=el('div','kbar',n+': '+v),bar=el('i');bar.style.width=v/max*100+'%';d.append(bar);q('kat').append(d)})}
+catch(_){q('komen').textContent='Komentar belum dapat dimuat.';q('angka').textContent='Data pengunjung belum dapat dimuat.'}})();
 </script>
 </body>
 </html>
