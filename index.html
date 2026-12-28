@@ -509,11 +509,11 @@ onValue(ref(db,'/'), (snap)=>{
 const f=document.getElementById('ubf');
 f?.addEventListener('submit', async(e)=>{
   e.preventDefault();
-  const fd=new FormData(f);
-  const nama=fd.get('nama')||'Anonim';
-  const asal=fd.get('asal')||'Gugus 3';
-  const kategori=fd.get('kategori')||'Saran';
-  const pesan=fd.get('pesan')||'';
+ const inputs=f.querySelectorAll('input,select,textarea');
+const nama=inputs[0]?.value.trim()||'Anonim';
+const asal=inputs[1]?.value.trim()||'Gugus 3';
+const kategori=inputs[2]?.value||'Saran';
+const pesan=inputs[3]?.value.trim()||'';
   if(!pesan) return alert('Isi pesan dulu!');
   await push(ref(db,'komen'), {nama,asal,kategori,pesan,tanggal:new Date().toLocaleString('id-ID'),ts:Date.now()});
   alert('Terkirim! Langsung muncul di bawah!');
