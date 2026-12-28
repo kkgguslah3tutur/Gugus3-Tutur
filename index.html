@@ -497,9 +497,9 @@ runTransaction(ref(db,'stats/hari/'+today), v=>(v||0)+1);
 onValue(ref(db,'/'), (snap)=>{
   const d=snap.val()||{}; const komenObj=d.komen||{}; const stats=d.stats||{};
   const list=Object.values(komenObj).sort((a,b)=>(b.ts||0)-(a.ts||0));
-  const k=document.getElementById('komen');
+ const k=[...document.querySelectorAll('div,p')].find(e=>e.textContent.includes('Memuat komentar')||e.textContent.includes('Belum ada komentar')||e.id==='komen');
   if(k) k.innerHTML=list.length?list.map(c=>`<div class="kom"><b>${c.nama||'Anonim'}</b> <small>• ${c.asal||''} • ${c.kategori||''}</small><div class="balas">${c.pesan||''}</div></div>`).join(''):'Belum ada komentar.';
-  const a=document.getElementById('angka');
+  const a=[...document.querySelectorAll('div,p')].find(e=>e.textContent.includes('Memuat data')||e.id==='angka');
   if(a) a.innerHTML=`<div><strong>Total Kunjungan</strong><span>${stats.total||0}</span></div><div><strong>Hari Ini</strong><span>${(stats.hari&&stats.hari[today])||0}</span></div><div><strong>Total Masukan</strong><span>${list.length}</span></div>`;
   const hit={}; list.forEach(c=>{hit[c.kategori||'Saran']=(hit[c.kategori||'Saran']||0)+1});
   const max=Math.max(1,...Object.values(hit));
