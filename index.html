@@ -460,21 +460,7 @@ FOTO.forEach(x=>kotak('img',x));VIDEO.forEach(x=>kotak('video',x))})();
 #ubst{margin-top:12px;font-weight:700;text-align:center}
 #umpan>.ub{max-width:1000px}
 </style>
-<script>
-/* ===== UMPAN BALIK ===== */
-(()=>{const URL_GS='https://script.google.com/macros/s/AKfycbx-L63g2QdQ7HVPnvXeS_0jMfueFpwPlu3plTIvFClEgF1XVK066FP40_99WD-4dA2k0Q/exec';
-const f=document.getElementById('ubf'),b=document.getElementById('kirim'),st=document.getElementById('ubst');
-f.addEventListener('submit',async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(f));b.disabled=true;b.textContent='Mengirim...';st.textContent='';
-try{
-// text/plain: isi tetap JSON, tetapi tidak memicu preflight yang ditolak Apps Script
-const r=await fetch(URL_GS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
-const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(_){}
-if(!r.ok||/<html/i.test(t)||(j&&(j.result=='error'||j.status=='error'||j.success===false)))throw 0;
-f.reset();st.style.color='#157347';st.textContent='Terima kasih! Masukan Anda sudah masuk ke data kami!'}
-catch(_){st.style.color='#c0261c';st.textContent='Gagal kirim, coba lagi.'}
-b.disabled=false;b.textContent='KIRIM MASUKAN'})})();
 
-</script>
 <style>
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;max-width:1000px;margin:24px auto 0}
 .duo .ub{width:100%;margin:0}
@@ -490,20 +476,50 @@ b.disabled=false;b.textContent='KIRIM MASUKAN'})})();
 .angka strong{display:block;font-size:26px;color:#f4c542}
 .kbar{margin-top:12px;font-size:13px}.kbar i{display:block;height:8px;border-radius:4px;background:#f4c542}
 </style>
-<script>
-/* ===== KOMENTAR & INSIGHT (dari Google Sheet lewat Apps Script) ===== */
-(async()=>{const URL_GS='https://script.google.com/macros/s/AKfycbx-L63g2QdQ7HVPnvXeS_0jMfueFpwPlu3plTIvFClEgF1XVK066FP40_99WD-4dA2k0Q/exec';
-const q=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);e.className=c||'';if(x!=null)e.textContent=x;return e};
-const hari=new Date().toDateString();let sudah=false;try{sudah=localStorage.getItem('g3hit')==hari}catch(_){}
-try{const j=await(await fetch(URL_GS+'?hit='+(sudah?0:1)+'&t='+Date.now())).json();if(!j.insight)throw 0;
-try{localStorage.setItem('g3hit',hari)}catch(_){}
-const k=q('komen');k.textContent=j.komen.length?'':'Belum ada komentar yang ditampilkan.';
-j.komen.forEach(c=>{const d=el('div','kom');d.append(el('b','',c.nama),el('small','',[c.asal,c.kategori,c.tanggal].join(' · ')),el('p','',c.pesan));if(c.balasan)d.append(el('p','balas','Admin: '+c.balasan));k.append(d)});
-const i=j.insight,a=q('angka');a.textContent='';
-[['Total kunjungan',i.total],['Hari ini',i.hariIni],['Bulan ini',i.bulanIni],['Total masukan',i.masukan]].forEach(([n,v])=>{const d=el('div','',n);d.prepend(el('strong','',v));a.append(d)});
-const max=Math.max(1,...Object.values(i.kategori));
-Object.entries(i.kategori).forEach(([n,v])=>{const d=el('div','kbar',n+': '+v),bar=el('i');bar.style.width=v/max*100+'%';d.append(bar);q('kat').append(d)})}
-catch(_){q('komen').textContent='Komentar belum dapat dimuat.';q('angka').textContent='Data pengunjung belum dapat dimuat.'}})();
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, push, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyBJ35_nV8j4zfiA5Quv6mdFatyInkSxZqY",
+  authDomain: "kkkgugus3tutur.firebaseapp.com",
+  databaseURL: "https://kkkgugus3tutur-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "kkkgugus3tutur",
+  storageBucket: "kkkgugus3tutur.firebasestorage.app",
+  messagingSenderId: "375377742083",
+  appId: "1:375377742083:web:f5aa3e5470854705c88136"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const today = new Date().toISOString().slice(0,10);
+runTransaction(ref(db,'stats/total'), v=>(v||0)+1);
+runTransaction(ref(db,'stats/hari/'+today), v=>(v||0)+1);
+onValue(ref(db,'/'), (snap)=>{
+  const d=snap.val()||{}; const komenObj=d.komen||{}; const stats=d.stats||{};
+  const list=Object.values(komenObj).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  const k=document.getElementById('komen');
+  if(k) k.innerHTML=list.length?list.map(c=>`<div class="kom"><b>${c.nama||'Anonim'}</b> <small>• ${c.asal||''} • ${c.kategori||''}</small><div class="balas">${c.pesan||''}</div></div>`).join(''):'Belum ada komentar.';
+  const a=document.getElementById('angka');
+  if(a) a.innerHTML=`<div><strong>Total Kunjungan</strong><span>${stats.total||0}</span></div><div><strong>Hari Ini</strong><span>${(stats.hari&&stats.hari[today])||0}</span></div><div><strong>Total Masukan</strong><span>${list.length}</span></div>`;
+  const hit={}; list.forEach(c=>{hit[c.kategori||'Saran']=(hit[c.kategori||'Saran']||0)+1});
+  const max=Math.max(1,...Object.values(hit));
+  const kat=document.getElementById('kat');
+  if(kat) kat.innerHTML=Object.entries(hit).map(([n,v])=>`<div class="kbar">${n}: ${v}<i style="width:${v/max*100}%"></i></div>`).join('');
+});
+const f=document.getElementById('ubf');
+f?.addEventListener('submit', async(e)=>{
+  e.preventDefault();
+  const fd=new FormData(f);
+  const nama=fd.get('nama')||'Anonim';
+  const asal=fd.get('asal')||'Gugus 3';
+  const kategori=fd.get('kategori')||'Saran';
+  const pesan=fd.get('pesan')||'';
+  if(!pesan) return alert('Isi pesan dulu!');
+  await push(ref(db,'komen'), {nama,asal,kategori,pesan,tanggal:new Date().toLocaleString('id-ID'),ts:Date.now()});
+  alert('Terkirim! Langsung muncul di bawah!');
+  f.reset();
+  const st=document.getElementById('ubst'); if(st) st.textContent='Terima kasih! Masukan sudah masuk!';
+});
 </script>
 </body>
 </html>
