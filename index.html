@@ -516,10 +516,7 @@ const asal=inputs[1]?.value.trim()||'Gugus 3';
 const kategori=inputs[2]?.value||'Saran';
 const pesan=inputs[3]?.value.trim()||'';
   if(!pesan) return alert('Isi pesan dulu!');
- await push(ref(db,'komenObj'),{nama,asal,kategori,pesan,tanggal:new Date().toLocaleString('id-ID'),ts:Date.now()});
-  alert('Terkirim! Langsung muncul di bawah!');
-  f.reset();
-  const st=document.getElementById('ubst'); if(st) st.textContent='Terima kasih! Masukan sudah masuk!';
+try{await push(ref(db,'komenObj'),{nama,asal,kategori,pesan,tanggal:new Date().toLocaleString('id-ID'),ts:Date.now()});alert('Terkirim! Terima kasih.');f.reset();const st=document.getElementById('ubstat');if(st) st.textContent='Terima kasih! Masukan sudah masuk!';}catch(err){alert('GAGAL: '+err.message);}
 });
 </script>
 </body>
