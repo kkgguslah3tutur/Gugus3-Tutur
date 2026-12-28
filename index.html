@@ -325,7 +325,7 @@ fill('b',[['👥','Pertemuan Rutin dan Kolaborasi Guru','<small>KEGIATAN KKG</sm
   
 fill('u',[['📕','PDF','Tautan file menyusul.'],['📘','Word','Tautan file menyusul.'],['📗','Excel','Tautan file menyusul.']]);
 $('kelas').innerHTML=[1,2,3,4,5,6].map(k=>`<option value="${k}">Kelas ${k}</option>`).join('');
-const adm=()=>fill('adm',['Pendidikan Pancasila','Bahasa Indonesia','Matematika','IPAS','Seni Budaya','PJOK','PAI','BTQ'].filter(n=>n!='IPAS'||$('kelas').value>2).map(n=>['📁',n,'Kelas '+$('kelas').value+': modul ajar, prota, promes']));
+const adm=()=>fill('adm',['Pendidikan Pancasila','Bahasa Indonesia','Matematika','IPAS','Seni Budaya','PJOK','PAI','BTQ','Bahasa Inggris','Bahasa Jawa'].filter(n=>n!='IPAS'||$('kelas').value>2).map(n=>['📁',n,'Kelas '+$('kelas').value+': modul ajar, prota, promes']));
 $('kelas').onchange=adm;adm();
 fill('stat',[['👥','Anggota','0'],['📄','Dokumen','0'],['📨','Permohonan','0']]);
 $('bars').innerHTML=[40,65,50,90,70,110].map((h,i)=>`<div style="height:${h}px">Kls ${i+1}</div>`).join('');
