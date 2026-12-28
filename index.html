@@ -483,19 +483,24 @@ FOTO.forEach(x=>kotak('img',x));VIDEO.forEach(x=>kotak('video',x))})();
 .kbar{margin-top:12px;font-size:13px}.kbar i{display:block;height:8px;border-radius:4px;background:#f4c542}
 </style>
 <script>
-/* ===== KOMENTAR & INSIGHT (dari Google Sheet lewat Apps Script) ===== */
-(async()=>{const URL_GS='https://script.google.com/macros/s/AKfycbx-L63g2QdQ7HVPnvXeS_0jMfueFpwPlu3plTIvFClEgF1XVK066FP40_99WD-4dA2k0Q/exec';
-const q=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);e.className=c||'';if(x!=null)e.textContent=x;return e};
-const hari=new Date().toDateString();let sudah=false;try{sudah=localStorage.getItem('g3hit')==hari}catch(_){}
-try{const j=await(await fetch(URL_GS+'?hit='+(sudah?0:1)+'&t='+Date.now())).json();if(!j.insight)throw 0;
-try{localStorage.setItem('g3hit',hari)}catch(_){}
-const k=q('komen');k.textContent=j.komen.length?'':'Belum ada komentar yang ditampilkan.';
-j.komen.forEach(c=>{const d=el('div','kom');d.append(el('b','',c.nama),el('small','',[c.asal,c.kategori,c.tanggal].join(' · ')),el('p','',c.pesan));if(c.balasan)d.append(el('p','balas','Admin: '+c.balasan));k.append(d)});
-const i=j.insight,a=q('angka');a.textContent='';
-[['Total kunjungan',i.total],['Hari ini',i.hariIni],['Bulan ini',i.bulanIni],['Total masukan',i.masukan]].forEach(([n,v])=>{const d=el('div','',n);d.prepend(el('strong','',v));a.append(d)});
-const max=Math.max(1,...Object.values(i.kategori));
-Object.entries(i.kategori).forEach(([n,v])=>{const d=el('div','kbar',n+': '+v),bar=el('i');bar.style.width=v/max*100+'%';d.append(bar);q('kat').append(d)})}
-catch(_){q('komen').textContent='Komentar belum dapat dimuat.';q('angka').textContent='Data pengunjung belum dapat dimuat.'}})();
-</script>
+/* ==== KOMENTAR & INSIGHT (dari Google Sheet lewat CSV) ==== */
+(async()=>{
+const URL_GS='https://docs.google.com/spreadsheets/d/1xPX1hRjP6sHsP3PcPmo1SH1AMRHMh_YZTbopD9kZ2VY/export?format=csv&gid=0';
+const q=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);e.className=c||'';if(x!=null)e.textContent=x;return e;};
+try{
+const txt=await (await fetch(URL_GS+'&t='+Date.now())).text();
+const rows=txt.split('\n').slice(1).map(r=>r.split(',').map(c=>c.replace(/"/g,'').trim())).filter(r=>r[0]||r[1]);
+const komen=rows.map(r=>({nama:r[0]||'Anonim',pesan:r[1]||'',asal:r[2]||'Gugus 3',kategori:r[3]||'Umpan Balik',tanggal:r[4]||''}));
+const total=komen.length;
+const k=q('komen');k.textContent='';
+if(!komen.length)k.textContent='Belum ada komentar yang ditampilkan.';
+komen.forEach(c=>{const d=el('div','kom');d.append(el('b','',c.nama),el('small','',[' • ',c.asal,c.kategori,c.tanggal].join(' ')),el('p','',c.pesan));k.append(d);});
+const a=q('angka');a.textContent='';
+[['Total kunjungan',total],['Hari ini',total],['Bulan ini',total],['Total masukan',total]].forEach(([n,v])=>{const d=el('div','',n);d.append(el('strong','',': '+v));a.append(d);});
+const kat=q('kat');kat.textContent='';
+const kategori={'Umpan Balik':total};const max=Math.max(1,...Object.values(kategori));
+Object.entries(kategori).forEach(([n,v])=>{const d=el('div','kbar',n+': '+v);const bar=el('i','');bar.style.width=v/max*100+'%';d.append(bar);kat.append(d);});
+}catch(_){q('komen').textContent='Komentar belum dapat dimuat.';q('angka').textContent='Data pengunjung belum dapat dimuat.';}
+})();
 </body>
 </html>
