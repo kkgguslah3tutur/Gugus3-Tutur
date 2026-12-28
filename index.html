@@ -464,7 +464,7 @@ $g('g3f').onsubmit=e=>{e.preventDefault();tanya($g('g3in').value);$g('g3in').val
 </style>
 <script>
 /* GALERI TAMBAHAN: ubah nama file dan judul di sini */
-(()=>{const FOTO=Array.from({length:10},(_,i)=>['foto'+(i+1)+'.jpg','Foto Kegiatan '+(i+1)]);
+(()=>{const FOTO=[['voli.jpeg','🏐 Lomba Voli PGRI - Gugus 3 Tutur'],['TimBolaTembakPutri.jpeg','🎯 Tim Bola Tembak Putri'],['TimBolaTembakPutra.jpeg','🎯 Tim Bola Tembak Putra'],['OltradGuslah3Tutur.jpeg','🎉 Oltrad Guslah 3 Tutur'],['timgerjalanputri.jpeg','🚶 Tim Gerak Jalan Putri'],['kegiatan1kkgguslah.jpg','📚 Kegiatan 1 KKG Guslah'],['kegiatan2kkgguslah.jpg','📚 Kegiatan 2 KKG Guslah']];
 const VIDEO=[1,2,3,4,5].map(n=>['video'+n+'.mp4','Video Kegiatan '+n]);
 const gl=document.getElementById('gl');
 const kotak=(tag,[file,judul])=>{const c=document.createElement('div'),m=document.createElement(tag),b=document.createElement('b');c.className='card';m.className='media';b.className='judul';b.textContent=judul;
