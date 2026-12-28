@@ -83,7 +83,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 
 :root{--bg:#f4f2ec;--card:#fff;--ink:#14233f;--mute:#56627a;--line:#ddd8cc;--navy:#14233f;--gold:#d9ac52;--pearl:var(--ink);--royal:#2b4474;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1626;--card:#17223a;--ink:#eef1f7;--mute:#aab4c8;--line:#2b3854;color-scheme:dark}}
+@media(prefers-color-scheme:dark){:root:not([-theme=light]){--bg:#0e1626;--card:#17223a;--ink:#eef1f7;--mute:#aab4c8;--line:#2b3854;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0e1626;--card:#17223a;--ink:#eef1f7;--mute:#aab4c8;--line:#2b3854;color-scheme:dark}
 body{font-family:"Libre Franklin",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 h1,h2{font-family:"Source Serif 4",Georgia,serif;text-shadow:none}
@@ -508,6 +508,7 @@ const k=document.getElementById('komen');
 });
 const f=document.getElementById('ubf');
 f?.addEventListener('submit', async(e)=>{
+
   e.preventDefault();
  const inputs=f.querySelectorAll('input,select,textarea');
 const nama=inputs[0]?.value.trim()||'Anonim';
