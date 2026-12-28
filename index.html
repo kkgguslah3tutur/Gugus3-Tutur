@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KKG Guslah 3 Kecamatan Tutur</title>
+  <meta name="description" content="Portal Informasi KKG Guslah 3 Tutur - Gugus 3 Kecamatan Tutur, Kabupaten Pasuruan. Informasi kegiatan, galeri foto, video, unduhan dokumen, dan jadwal KKG.">
 <meta name="claude:search" content="Website 3D KKG Guslah 3 Kecamatan Tutur dengan menu profil, program, administrasi kelas, media pembelajaran, pelayanan, berita, galeri, dan contoh dashboard. Tampilan biru navy dan emas.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
 <style>
@@ -467,7 +468,7 @@ $g('g3f').onsubmit=e=>{e.preventDefault();tanya($g('g3in').value);$g('g3in').val
 (()=>{const FOTO=[['voli.jpeg','🏐 Lomba Voli PGRI - Gugus 3 Tutur'],['TimBolaTembakPutri.jpeg','🎯 Tim Bola Tembak Putri'],['TimBolaTembakPutra.jpeg','🎯 Tim Bola Tembak Putra'],['OltradGuslah3Tutur.jpeg','🎉 Oltrad Guslah 3 Tutur'],['kegiatan1kkgguslah.jpg','📚 Kegiatan 1 KKG Guslah'],['kegiatan2kkgguslah.jpg','📚 Kegiatan 2 KKG Guslah']];
 const VIDEO=[['https://www.tiktok.com/@pjok.g3/video/7717197665657818386','🎬 Video PJOK G3 - Tonton di TikTok']];
 const gl=document.getElementById('gl');
-const kotak=(tag,[file,judul])=>{const c=document.createElement('div'),m=document.createElement(tag),b=document.createElement('b');c.className='card';m.className='media';b.className='judul';b.textContent=judul;
+const kotak=(tag,[file,judul])=>{const c=document.createElement('div'),m=document.createElement(tag),b=document.createElement('b');c.className='card';m.className='media';b.className='judul';b.textContent=judul;m.alt=judul;
 if(file.startsWith('http')){c.innerHTML=`<a href="${file}" target="_blank" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-decoration:none;color:white;background:#000;padding:20px;text-align:center"><div style="font-size:50px">▶️</div><div style="font-weight:bold;margin-top:10px">${judul}</div><div style="font-size:12px;margin-top:5px;background:#FE2C55;padding:5px 12px;border-radius:20px">Tonton di TikTok ↗</div></a>`;gl.append(c);return;}
 m.onerror=()=>{const d=document.createElement('div');d.className='slot';d.textContent='Belum ada file: '+file;m.replaceWith(d)};
 m.src=file;c.append(m,b);gl.append(c)};
