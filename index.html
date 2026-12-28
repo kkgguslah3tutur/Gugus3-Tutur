@@ -482,25 +482,79 @@ FOTO.forEach(x=>kotak('img',x));VIDEO.forEach(x=>kotak('video',x))})();
 .angka strong{display:block;font-size:26px;color:#f4c542}
 .kbar{margin-top:12px;font-size:13px}.kbar i{display:block;height:8px;border-radius:4px;background:#f4c542}
 </style>
-<script>
-/* ==== KOMENTAR & INSIGHT (dari Google Sheet lewat CSV) ==== */
-(async()=>{
-const URL_GS='https://docs.google.com/spreadsheets/d/1xPX1hRjP6sHsP3PcPmo1SH1AMRHMh_YZTbopD9kZ2VY/export?format=csv&gid=0';
-const q=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);e.className=c||'';if(x!=null)e.textContent=x;return e;};
-try{
-const txt=await (await fetch(URL_GS+'&t='+Date.now())).text();
-const rows=txt.split('\n').slice(1).map(r=>r.split(',').map(c=>c.replace(/"/g,'').trim())).filter(r=>r[0]||r[1]);
-const komen=rows.map(r=>({nama:r[0]||'Anonim',pesan:r[1]||'',asal:r[2]||'Gugus 3',kategori:r[3]||'Umpan Balik',tanggal:r[4]||''}));
-const total=komen.length;
-const k=q('komen');k.textContent='';
-if(!komen.length)k.textContent='Belum ada komentar yang ditampilkan.';
-komen.forEach(c=>{const d=el('div','kom');d.append(el('b','',c.nama),el('small','',[' • ',c.asal,c.kategori,c.tanggal].join(' ')),el('p','',c.pesan));k.append(d);});
-const a=q('angka');a.textContent='';
-[['Total kunjungan',total],['Hari ini',total],['Bulan ini',total],['Total masukan',total]].forEach(([n,v])=>{const d=el('div','',n);d.append(el('strong','',': '+v));a.append(d);});
-const kat=q('kat');kat.textContent='';
-const kategori={'Umpan Balik':total};const max=Math.max(1,...Object.values(kategori));
-Object.entries(kategori).forEach(([n,v])=>{const d=el('div','kbar',n+': '+v);const bar=el('i','');bar.style.width=v/max*100+'%';d.append(bar);kat.append(d);});
-}catch(_){q('komen').textContent='Komentar belum dapat dimuat.';q('angka').textContent='Data pengunjung belum dapat dimuat.';}
-})();
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, push, onValue, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBJ35_nV8j4zfiA5Quv6mdFatyInkSxZqY",
+  authDomain: "kkkgugus3tutur.firebaseapp.com",
+  databaseURL: "https://kkkgugus3tutur-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "kkkgugus3tutur",
+  storageBucket: "kkkgugus3tutur.firebasestorage.app",
+  messagingSenderId: "375377742083",
+  appId: "1:375377742083:web:f5aa3e5470854705c88136"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+/* === INSIGHT: HITUNG PENGUNJUNG REAL === */
+const today = new Date().toISOString().slice(0,10);
+runTransaction(ref(db,'stats/total'), v=>(v||0)+1);
+runTransaction(ref(db,'stats/hari/'+today), v=>(v||0)+1);
+
+/* === TAMPILNO KOMEN + INSIGHT REAL-TIME === */
+onValue(ref(db,'/'), (snap)=>{
+  const data = snap.val()||{};
+  const komen = data.komen||{};
+  const stats = data.stats||{};
+  const list = Object.values(komen).sort((a,b)=>b.ts-a.ts);
+
+  // Komen
+  const k = document.getElementById('komen');
+  if(k){
+    k.innerHTML = list.length ? '' : 'Belum ada komentar.';
+    list.forEach(c=>{
+      const div=document.createElement('div'); div.className='kom';
+      div.innerHTML = `<b>${c.nama||'Anonim'}</b> <small> • ${c.asal||''} • ${c.kategori||''} • ${c.tanggal||''}</small><p>${c.pesan||''}</p>` + (c.balasan?`<p class="balasan">Balasan admin: ${c.balasan}</p>`:'');
+      k.appendChild(div);
+    });
+  }
+  // Angka Insight
+  const a = document.getElementById('angka');
+  if(a){
+    const hariIni = (stats.hari&&stats.hari[today])||0;
+    a.innerHTML = `<div>Total Kunjungan: <strong>${stats.total||0}</strong></div><div>Hari Ini: <strong>${hariIni}</strong></div><div>Total Masukan: <strong>${list.length}</strong></div>`;
+  }
+  // Kategori Bar
+  const kat = document.getElementById('kat');
+  if(kat){
+    const hit={}; list.forEach(c=>{hit[c.kategori||'Umpan Balik']=(hit[c.kategori||'Umpan Balik']||0)+1});
+    const max=Math.max(1,...Object.values(hit));
+    kat.innerHTML='';
+    Object.entries(hit).forEach(([n,v])=>{
+      const d=document.createElement('div'); d.className='kbar'; d.textContent=n+': '+v;
+      const bar=document.createElement('i'); bar.style.width=v/max*100+'%'; d.appendChild(bar); kat.appendChild(d);
+    });
+  }
+});
+
+/* === KIRIM KOMEN === */
+const form = document.getElementById('fKomen');
+if(form){
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const fd = new FormData(form);
+    const nama = fd.get('nama')||document.getElementById('nama')?.value||'Anonim';
+    const pesan = fd.get('pesan')||document.getElementById('pesan')?.value||'';
+    const asal = fd.get('asal')||document.getElementById('asal')?.value||'Gugus 3';
+    const kategori = fd.get('kategori')||document.getElementById('kategori')?.value||'Umpan Balik';
+    if(!pesan.trim()) return alert('Isi pesan dulu!');
+    await push(ref(db,'komen'), {nama, pesan, asal, kategori, tanggal: new Date().toLocaleString('id-ID'), ts: Date.now()});
+    alert('Terima kasih! Komentar terkirim.');
+    form.reset();
+  });
+}
+</script>
 </body>
 </html>
