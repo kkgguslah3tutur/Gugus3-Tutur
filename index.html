@@ -521,5 +521,45 @@ const a=document.createElement('a');a.className='unduh';a.href='https://drive.go
 pilih.addEventListener('change',pasang);pasang()})();
 </script>
 <style>.hero h1{width:100%;max-width:none;margin-left:0;margin-right:0;align-items:center;text-align:center}.hero .tag,.hero .sub{text-shadow:0 1px 6px #000c}</style>
+<style>
+/* ===== WARNA LATAR HALAMAN ===== */
+:root{--bg:#edf1f8;--bg2:#e2e9f4;--line:#d5deec}
+:root[data-theme=dark]{--bg:#0e1626;--bg2:#121d33;--line:#2b3854}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1626;--bg2:#121d33;--line:#2b3854}}
+body{background:linear-gradient(180deg,var(--bg),var(--bg2)) fixed,var(--bg)}
+/* ===== BAGAN STRUKTUR ORGANISASI ===== */
+#s.org{display:flex;flex-direction:column;align-items:center}
+.org .baris{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;width:100%}
+.org .orang{width:250px;max-width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:4px solid #d9ac52;border-radius:14px;padding:16px 12px;text-align:center;box-shadow:0 10px 24px #14233f1a;transition:transform .2s}
+.org .orang:hover{transform:translateY(-4px)}
+.org .ava{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(145deg,#2b5bb0,#0A2A5E);color:#f4c542;font-weight:800;box-shadow:0 0 0 3px #d9ac5266}
+.org .jab{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.org .nm{font-weight:700;font-size:14px;line-height:1.4;margin:4px 0}
+.org small{color:var(--mute);font-size:12px}
+.org .utama{background:linear-gradient(160deg,#173d80,#0A2A5E);color:#fff;width:290px}
+.org .utama .jab,.org .utama small{color:#f4d488}
+.org .utama .ava{background:#f4c542;color:#0A2A5E}
+.org .garis{width:2px;height:24px;background:#d9ac52}
+.org .kel{margin:4px 0 14px;padding:6px 20px;border-radius:30px;background:#0A2A5E;color:#fff;font-size:13px;font-weight:700}
+.org .enam{display:grid;grid-template-columns:repeat(3,minmax(0,250px))}
+.org .enam .orang{width:auto}
+@media(max-width:700px){.org .enam{grid-template-columns:repeat(2,minmax(0,1fr))}.org .baris{gap:10px}.org .dua .orang{width:calc(50% - 5px)}}
+</style>
+<script>
+/* BAGAN: nama tetap diambil dari data fill('s', ...) */
+(()=>{const s=document.getElementById('s');
+const data=[...s.children].map(c=>{const small=c.querySelector('small'),j=c.querySelector('b').textContent.trim();
+const nama=[...c.childNodes].filter(n=>n.nodeType==3).map(n=>n.textContent).join(' ').trim();return{j,nama,sek:small?small.textContent:''}});
+if(!data.length)return;
+const el=(t,c,x)=>{const e=document.createElement(t);e.className=c;if(x)e.textContent=x;return e};
+const kartu=(d,u)=>{const k=el('div','orang'+(u?' utama':''));const ini=d.nama.replace(/,.*$/,'').split(/\s+/).filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+k.append(el('div','ava',ini),el('div','jab',d.j),el('div','nm',d.nama));if(d.sek)k.append(el('small','',d.sek));return k};
+s.className='org';s.textContent='';const sisa=new Set(data);
+const ambil=re=>[...sisa].filter(d=>re.test(d.j)).map(d=>(sisa.delete(d),d));
+const tingkat=(list,cls,utama,judul)=>{if(!list.length)return;if(s.children.length)s.append(el('div','garis'));if(judul)s.append(el('div','kel',judul));const r=el('div','baris '+cls);list.forEach(d=>r.append(kartu(d,utama)));s.append(r)};
+tingkat(ambil(/^Pembina$/),'');tingkat(ambil(/^Penasehat$/),'');tingkat(ambil(/^Ketua$/),'',true);tingkat(ambil(/^Wakil/),'');
+tingkat(ambil(/^(Sekretaris|Bendahara)/),'dua');tingkat(ambil(/^Koordinator Kelas/),'enam',false,'Koordinator Kelas');
+tingkat(ambil(/^Koordinator/),'dua',false,'Koordinator Mata Pelajaran');tingkat([...sisa],'')})();
+</script>
 </body>
 </html>
