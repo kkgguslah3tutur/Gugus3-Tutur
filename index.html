@@ -401,7 +401,7 @@ const DB=[
 ['profil|guslah|gugus|kkg|profile|who are you','KKG Guslah 3 adalah wadah kolaborasi dan pengembangan guru SD di Kecamatan Tutur, Kab. Pasuruan. Sekretariat di SDN Sumberpitu I.','KKG Guslah 3 iku panggonane guru SD se-Gugus 3 Tutur sinau bareng lan kerja bareng. Sekretariate neng SDN Sumberpitu I.','KKG Guslah 3 is a working group for elementary teachers in Tutur District, Pasuruan. Its office is at SDN Sumberpitu I.','KKG Guslah 3 paneka kennengnganna guru SD Gugus 3 Tutur ajar sareng. Sekretariatna e SDN Sumberpitu I.'],
 ['info lembaga|lembaga|sekolah|school|list school|sd|sdn',`Ada ${sek.length} SD di data Guslah 3:\n${daftar}\nDetailnya ada di menu Info Lembaga.`,`Ana ${sek.length} SD neng data Guslah 3, Cak:\n${daftar}\nLengkape neng menu Info Lembaga.`,`There are ${sek.length} elementary schools:\n${daftar}\nSee the Info Lembaga menu.`,`Badha ${sek.length} SD e data Guslah 3:\n${daftar}\nLengkapna e menu Info Lembaga.`],
 ['program kerja|program|kegiatan|pertemuan rutin|pertemuan kkg|pertemuan|meeting','Program Kerja KKG Guslah 3, termasuk pertemuan rutin, ada di tabel menu Program Kerja.','Program kerja lan pertemuan rutin iso sampean delok neng menu Program Kerja, Cak.','See the work programme and regular meetings in the Program Kerja menu.','Program kerja ban pertemuan rutin bisa eabas e menu Program Kerja.'],
-['administrasi|rpp|modul|perangkat|kls|kelas|administration','Buka menu Administrasi & Media, lalu pilih Kelas 1-6 untuk melihat mapel. File RPP/Modul Ajar belum ditautkan, jadi belum bisa diunduh.','Bukak menu Administrasi & Media, terus pilih Kelas 1-6. File RPP/Modul Ajar durung dipasang, dadi durung iso diunduh, Cak.','Open Administrasi & Media and choose Grade 1-6. Lesson plan files are not linked yet, so they cannot be downloaded.','Bukka’ menu Administrasi & Media, pileh Kelas 1-6. File RPP/Modul gi’ ta’ epasang, daddi gi’ ta’ bisa eundhu.'],
+['administrasi|rpp|modul|perangkat|kls|kelas|administration','Buka menu Administrasi & Media, lalu pilih Kelas 1-6 untuk melihat mapel. Perangkat PJOK Kelas 1-6 sudah bisa dilihat dan diunduh. Mapel lain belum ditautkan.','Bukak menu Administrasi & Media, terus pilih Kelas 1-6. Perangkat PJOK Kelas 1-6 wis iso diunduh, Cak. Mapel liyane durung dipasang.','Open Administrasi & Media and choose Grade 1-6. PJOK files for Grade 1-6 are available to download. Other subjects are not linked yet.','Bukka’ menu Administrasi & Media, pileh Kelas 1-6. File PJOK Kelas 1-6 ampon bisa eundhu. Mapel laen gi’ ta’ epasang.'],
 ['berita|agenda|pengumuman|news|announcement','Berita, agenda, dan prestasi ada di menu Berita & Agenda.','Kabar anyar, agenda, lan prestasi ana neng menu Berita & Agenda.','News, agenda and achievements are in the Berita & Agenda menu.','Berita, agenda ban prestasi badha e menu Berita & Agenda.'],
 ['kontak|alamat|sekretariat|hubungi|contact|address|wa|whatsapp|telpon|telepon','Sekretariat: SDN Sumberpitu I, Dusun Dempok, Desa Sumberpitu, Kec. Tutur, Kab. Pasuruan.\nHubungi lewat tombol WhatsApp: {WA}','Sekretariat: SDN Sumberpitu I, Dusun Dempok, Desa Sumberpitu, Kec. Tutur, Pasuruan.\nMonggo hubungi liwat WhatsApp: {WA}','Office: SDN Sumberpitu I, Dempok, Sumberpitu Village, Tutur, Pasuruan.\nContact us on WhatsApp: {WA}','Sekretariat: SDN Sumberpitu I, Dusun Dempok, Desa Sumberpitu, Kec. Tutur, Pasuruan.\nHubungi lebat WhatsApp: {WA}'],
 ['susu|milk|sapi','Tutur/Nongkojajar dikenal dengan peternakan sapi perah dan susu segar. Web ini belum memuat tempat pembeliannya.','Tutur-Nongkojajar kondhang karo sapi perah lan susu seger, Cak. Panggonan tukune durung ana neng web iki.','Tutur/Nongkojajar is known for dairy farming and fresh milk. Shops are not listed here yet.','Tutur-Nongkojajar kalonta sareng sapi perah ban susu seger. Kennengan melle gi’ ta’ badha.'],
@@ -507,6 +507,19 @@ catch(_){st.style.color='#c0261c';st.textContent='Gagal kirim, coba lagi.'}
 b.disabled=false;b.textContent='KIRIM MASUKAN'});
 
 hitung().then(muat);setInterval(muat,20000)})();
+</script>
+<style>
+#adm .unduh{display:inline-block;margin-top:10px;padding:9px 14px;border-radius:10px;background:#f4c542;color:#0A2A5E;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 4px 0 #a8821d}
+</style>
+<script>
+/* ===== LINK PERANGKAT: ID folder Google Drive per mapel dan kelas. Tambahkan di sini ===== */
+(()=>{const LINK={
+'PJOK':{1:'1hA6XoFc3Tl32G8Dbh1m5ZbLvXnDz2IhA',2:'1nN3eSZepxMhJbQzr1tnfZ5a-laoZC7h9',3:'1GCTlXPL1Wi6s3iwHMxOvshYCDxrhLy2L',4:'1G2-2JgtrnCyqnNm_7m5AH9DhUTMthFPD',5:'1TN3qAnsl0r9GQh8yvXrd81KgRr2YURqI',6:'1l7Q9nLR8jJdKbOViVW6Tbg5xQQ1JO712'}
+};
+const pilih=document.getElementById('kelas');
+const pasang=()=>document.querySelectorAll('#adm .card').forEach(c=>{const id=(LINK[c.querySelector('b').textContent.trim()]||{})[pilih.value];if(!id||c.querySelector('.unduh'))return;
+const a=document.createElement('a');a.className='unduh';a.href='https://drive.google.com/drive/folders/'+id+'?usp=sharing';a.target='_blank';a.rel='noopener';a.textContent='Lihat & Unduh';c.append(document.createElement('br'),a)});
+pilih.addEventListener('change',pasang);pasang()})();
 </script>
 </body>
 </html>
