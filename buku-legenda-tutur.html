@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legenda Tutur</title>
+<style>body{font-family:sans-serif;background:#fff8e1;padding:16px;max-width:600px;margin:auto}.box{background:#fff;padding:18px;border-radius:14px;line-height:1.7}button{padding:12px;border:0;border-radius:10px;font-weight:bold;width:48%}a{display:block;text-align:center;margin-top:14px}</style>
+</head><body>
+<h2>📖 Legenda Tutur</h2>
+<div class="box" id="isi"></div><br>
+<div style="display:flex;justify-content:space-between;">
+<button onclick="prev()" style="background:#ddd;">⬅️ Balik</button>
+<button onclick="next()" style="background:#ff9800;color:#fff;">Lanjut ➡️</button>
+</div>
+<p id="hal" style="text-align:center;"></p>
+<button onclick="baca()" style="width:100%;background:#4caf50;color:#fff;">🔊 Rungokno Cerita</button>
+<a href="buku-digital.html">⬅️ Balik neng Perpustakaan</a>
+<script>
+let h=0;let isi=[
+"<b>Hal 1 - Deso Urung Ono Jeneng</b><br><br>Jaman mbiyen, neng lereng Bromo ono deso sing urung ono jeneng e. Wong e podo tukaran terus, rebutan banyu, rebutan lemah.",
+"<b>Hal 2 - Mbah Tutur Teko</b><br><br>Teko Mbah Sepuh soko Bromo, jenenge Mbah Tutur. Omongan e alus, saben ngomong mesti ono pitutur e. 'Le, ojo tukaran! Banyu iku gawe bareng!'",
+"<b>Hal 3 - Gotong Royong</b><br><br>Wong deso manut. Mulai gotong royong, gawe saluran banyu bareng, tandur bareng, panen bareng. Deso dadi rukun maneh!",
+"<b>Hal 4 - Panen Raya!</b><br><br>Ajaib! Lemah e dadi subur pol! Apel e gede-gede, kentang e akeh, wortel e abang-abang! Kabeh podo seneng!",
+"<b>Hal 5 - Deso Dijenengi TUTUR</b><br><br>Wong deso matur nuwun: 'Deso iki tak jenengi TUTUR, soko PITUTUR e Mbah!' Mbah Tutur mesem: 'Nek kowe eling pitutur, deso mu subur sak lawase!'<br><br><b>Pesan: Tutur iku PITUTUR!</b>"
+];
+function tampil(){document.getElementById('isi').innerHTML=isi[h];document.getElementById('hal').innerText='Halaman '+(h+1)+' / 5';}
+function next(){if(h<4){h++;tampil();}} function prev(){if(h>0){h--;tampil();}}
+function baca(){let u=new SpeechSynthesisUtterance(isi[h].replace(/<[^>]*>/g,' '));u.lang='id-ID';speechSynthesis.speak(u);}
+tampil();
+</script></body></html>
