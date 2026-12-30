@@ -781,5 +781,10 @@ q.addEventListener('input',cari);q.addEventListener('focus',cari);
 q.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();h.querySelector('button')?.click()}if(e.key=='Escape')h.hidden=true});
 document.addEventListener('click',e=>{if(!e.target.closest('#cari'))h.hidden=true})})();
 </script>
+<style id="perbaikan-profil-wa">
+#profil,#profil h2,#profil .lead{color:#4A2C1A!important}
+.wa,.wa:hover,.wa:active,.wa:visited{background:#25D366!important}
+.g3btn{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+</style>
 </body>
 </html>
