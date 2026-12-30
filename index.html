@@ -234,7 +234,8 @@ nav>a,nav .dd>button{display:block;padding:14px;border-radius:0;font-weight:700;
 
 <figure class="foto-kegiatan" id="fotoKegiatan"><span>Kegiatan KKG Gugus 3 - Nongkojajar</span>
 <img src="https://images.unsplash.com/photo-1717316626266-54fe00ac83a0?fm=jpg&q=75&w=1600&auto=format&fit=crop" alt="Sawah bertingkat dan pegunungan di Jawa Timur">
-<figcaption>Foto ilustrasi: Salman Rameli / Unsplash</figcaption></figure>
+<figcaption>Foto ilustrasi: Salman Rameli / Unsplash</figcaption>
+<p class="cerita">Di Gugus 3, kita saling berbagi cara mengajar yang pas di kelas. Foto kegiatan asli kita akan segera kami pasang di sini.</p></figure>
 <style>
 .merek{display:flex;align-items:center;gap:12px;padding:12px 20px;background:#FFF8E7;color:#4A2C1A}
 .merek svg{flex:none}.merek text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
@@ -703,5 +704,33 @@ ob.observe(document.body,{childList:true,subtree:true,characterData:true})};
 ob=new MutationObserver(ganti);ganti()})();
 </script>
 <script>document.getElementById('beranda').after(document.getElementById('fotoKegiatan'))</script>
+<style id="perbaikan-3">
+/* 1. menu lingkaran */
+.hero .fly{width:min(410px,100%);margin-top:20px}
+.hero .fly a{width:88px;margin:-40px 0 0 -44px;font-size:13px!important;font-weight:700;color:#fff;text-shadow:0 1px 3px #000,0 0 2px #000;line-height:1.3}
+.hero .fly span.ik{width:56px!important;height:56px!important;margin:0 auto 6px}
+.hero .fly .ik svg{width:34px!important;height:34px!important}
+.hero .fly::after{font-size:15px}
+@media(max-width:420px){.hero .fly a{font-size:12px!important}.hero .fly span.ik{width:52px!important;height:52px!important}}
+/* 2. foto lebar penuh */
+.foto-kegiatan{max-width:none;margin:0 0 40px;padding:0}
+.foto-kegiatan img{border-radius:0 0 16px 16px;aspect-ratio:4/3;max-height:560px}
+@media(min-width:700px){.foto-kegiatan img{aspect-ratio:21/9}}
+.foto-kegiatan span{left:16px}
+.foto-kegiatan figcaption{padding:0 16px}
+.foto-kegiatan .cerita{max-width:640px;margin:14px auto 0;padding:0 20px;text-align:center;font-size:16px;color:#222}
+/* perbaikan lebar di HP */
+@media(max-width:800px){.portal{grid-template-columns:minmax(0,1fr)!important}.portal>*{min-width:0}}
+/* 3. lapisan hitam 40% di latar atas */
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:#0006;pointer-events:none}
+.hero>div{position:relative;z-index:1}
+</style>
+<style id="kontras">
+/* kotak terang = tulisan coklat tua, kotak gelap = tulisan putih */
+#profil #p .card,#profil #p .card:nth-child(n){background:#FFFCF3!important;color:#4A2C1A!important;border:1px solid #EADFC6!important;border-radius:16px!important;font-size:13px;line-height:1.7}
+#profil #p .card b{color:#4A2C1A!important;font-weight:700!important;font-size:14px;margin-bottom:4px}
+#profil #p .card small,#profil #p .card p{color:#4A2C1A!important;font-size:13px}
+</style>
 </body>
 </html>
