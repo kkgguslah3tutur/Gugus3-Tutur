@@ -229,6 +229,7 @@ nav>a,nav .dd>button{display:block;padding:14px;border-radius:0;font-weight:700;
 <h1><span class="h1a">KKG GUSLAH 3</span><span class="h1b">Kecamatan Tutur</span></h1>
 <p class="tag">BERSINERGI, BERKOLABORASI, DAN BERINOVASI UNTUK PENDIDIKAN BERKUALITAS.</p>
 <p class="sub">Ruang bersama untuk bertumbuh, berbagi praktik baik, dan mengembangkan kompetensi guru.</p>
+<div id="cari"><div class="kotak"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="search" id="cariIn" autocomplete="off" placeholder="Cari Canva, Program, Visi, Administrasi..." aria-label="Cari di website"></div><div id="cariHasil" hidden></div></div>
 <p class="flyt">Jelajahi menu</p><div id="fly" class="fly"></div>
 </div></header>
 
@@ -732,5 +733,53 @@ ob=new MutationObserver(ganti);ganti()})();
 #profil #p .card b{color:#4A2C1A!important;font-weight:700!important;font-size:14px;margin-bottom:4px}
 #profil #p .card small,#profil #p .card p{color:#4A2C1A!important;font-size:13px}
 </style>
+<style id="gaya-cari">
+#cari{position:relative;width:90%;max-width:520px;margin:16px auto 4px;z-index:25}
+#cari .kotak{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #D4A017;border-radius:16px;padding:0 14px;min-height:52px;box-shadow:0 6px 20px #0004}
+#cari svg{flex:none;width:22px;height:22px;fill:none;stroke:#4A2C1A;stroke-width:2.2;stroke-linecap:round}
+#cari input{flex:1;min-width:0;margin:0;padding:12px 0;background:#fff!important;border:0!important;border-radius:0!important;outline:0;color:#4A2C1A!important;font-size:16px}
+#cari input::placeholder{color:#6d5b4c;font-size:13px}
+#cari .kotak:focus-within{box-shadow:0 0 0 3px #D4A017}
+#cariHasil{position:absolute;left:0;right:0;top:calc(100% + 6px);max-height:300px;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 14px 34px #0006;text-align:left;text-shadow:none}
+#cariHasil button,#cariHasil p{display:block;width:100%;margin:0;padding:13px 16px;border:0;border-bottom:1px solid #EADFC6;background:#fff;color:#4A2C1A;font-size:14px;font-weight:700;text-align:left}
+#cariHasil button{cursor:pointer}#cariHasil button:hover,#cariHasil button:focus-visible{background:#FFF8E7}
+.ketemu{outline:3px solid #D4A017!important;outline-offset:3px}
+</style>
+<script>
+/* ===== PENCARIAN. TAMBAH MENU BARU DI SINI: ['Judul hasil','kata kunci','#id', 'judul kotak (opsional)'] ===== */
+(()=>{const D=[
+['Media - Canva','canva media interaktif template','#m','Media Interaktif'],
+['Media - Video pembelajaran','video jejak karbon lingkungan','#m','Video pembelajaran'],
+['Media - Buku digital','buku digital perpustakaan petualangan baca','#m','Buku digital'],
+['Media - Ruang Murid','ruang murid siswa belajar','#m','Ruang Murid'],
+['Media - Tutorial TV PID','tutorial dolanan tv pid','#m','Tutorial Dolanan TV PID'],
+['Profil Guslah 3','profil guslah gugus kkg tentang','#profil'],
+['Profil - Visi','visi','#p','Visi'],['Profil - Misi','misi','#p','Misi'],['Profil - Tujuan','tujuan','#p','Tujuan'],['Profil - Sejarah','sejarah','#p','Sejarah'],
+['Struktur Organisasi','struktur pengurus ketua sekretaris bendahara koordinator anggota','#anggota'],
+['Info Lembaga','info lembaga sekolah sdn kepala guru siswa','#lembaga'],
+['Program KKG','program kerja kkg workshop bimtek','#program'],
+['Administrasi Kelas','administrasi kelas modul ajar rpp prota promes pjok pai btq matematika bahasa ipas pancasila seni inggris jawa','#administrasi'],
+['Berita dan Agenda','berita agenda kegiatan pengumuman jadwal','#berita'],
+['Prestasi','prestasi juara lomba','#prestasi'],
+['Galeri','galeri foto video voli','#galeri'],
+['Pusat Unduhan','unduhan unduh download pdf word excel','#unduhan'],
+['Pelayanan','pelayanan permohonan surat formulir','#pelayanan'],
+['Umpan Balik','umpan balik saran masukan komentar','#umpan'],
+['Kontak Kami','kontak kami alamat sekretariat whatsapp wa tiktok youtube','#kontak']];
+(typeof AWAL!='undefined'?AWAL:[]).forEach((r,i)=>D.push(['Sekolah - '+r[0],r[0],'#lembaga','',i]));
+const q=document.getElementById('cariIn'),h=document.getElementById('cariHasil');
+const lompat=([,,id,judul,sek])=>{let t=document.querySelector(id);
+if(judul){const c=[...t.querySelectorAll('.card')].find(c=>c.querySelector('b')?.textContent.trim()==judul);if(c)t=c}
+if(sek!==undefined){const p=document.getElementById('sk');p.value=sek;p.dispatchEvent(new Event('change'))}
+h.hidden=true;q.blur();t.style.scrollMarginTop=(document.getElementById('nav').offsetHeight+16)+'px';t.scrollIntoView({behavior:'smooth',block:'start'});
+t.classList.add('ketemu');setTimeout(()=>t.classList.remove('ketemu'),2500)};
+const cari=()=>{const kata=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);h.textContent='';h.hidden=!kata.length;if(!kata.length)return;
+const ada=D.filter(d=>{const w=(d[0]+' '+d[1]).toLowerCase().split(/\s+/);return kata.every(k=>w.some(x=>x.startsWith(k)))}).slice(0,8);
+if(!ada.length){const p=document.createElement('p');p.textContent='Maaf, tidak ketemu. Coba kata lain ya.';h.append(p);return}
+ada.forEach(d=>{const b=document.createElement('button');b.type='button';b.textContent=d[0];b.onclick=()=>lompat(d);h.append(b)})};
+q.addEventListener('input',cari);q.addEventListener('focus',cari);
+q.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();h.querySelector('button')?.click()}if(e.key=='Escape')h.hidden=true});
+document.addEventListener('click',e=>{if(!e.target.closest('#cari'))h.hidden=true})})();
+</script>
 </body>
 </html>
