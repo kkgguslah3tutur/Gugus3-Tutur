@@ -805,5 +805,23 @@ footer .tentang{max-width:520px;margin:0 auto 32px;padding-bottom:28px;border-bo
 footer .tentang h3{color:#fff;font-size:16px;font-weight:700;margin-bottom:8px}
 footer .tentang p{color:#fff;font-size:13px;line-height:1.8;text-wrap:balance}
 </style>
+<style id="gaya-kurva">
+#kurva{margin-top:18px}#kurva b{display:block;font-size:13px;color:#4A2C1A;margin-bottom:6px}
+#kurva svg{display:block;width:100%;height:auto}#kurva text{font-size:11px;fill:#4A2C1A;text-anchor:middle}
+</style>
+<script>
+/* ===== KURVA PENGUNJUNG HARIAN, 14 hari terakhir, data dari Firebase ===== */
+(()=>{const URL_DB='https://kkggugus3tutur-default-rtdb.asia-southeast1.firebasedatabase.app/kunjungan/harian.json';
+const wadah=document.createElement('div');wadah.id='kurva';document.getElementById('angka').after(wadah);
+const gambar=data=>{const hari=[...Array(14)].map((_,i)=>{const d=new Date(Date.now()-(13-i)*864e5),k=d.toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});return{k,v:Number(data[k])||0}});
+const max=Math.max(4,...hari.map(h=>h.v)),P=hari.map((h,i)=>[18+i*(304/13),130-h.v/max*105]);
+const garis=P.map((p,i)=>{if(!i)return'M'+p;const a=P[i-1],m=(a[0]+p[0])/2;return`C${m},${a[1]} ${m},${p[1]} ${p}`}).join('');
+wadah.innerHTML=`<b>Pengunjung per hari (14 hari)</b><svg viewBox="0 0 340 158" role="img" aria-label="Kurva pengunjung harian">
+<path d="M18 130H322" stroke="#EADFC6"/><path d="M18 77.5H322M18 25H322" stroke="#EADFC6" stroke-dasharray="3 4"/>
+<path d="${garis}L322 130L18 130Z" fill="#D4A017" opacity=".16"/><path d="${garis}" fill="none" stroke="#4A2C1A" stroke-width="2.2" stroke-linecap="round"/>
+${P.map((p,i)=>{const h=hari[i],[,bl,tg]=h.k.split('-');return`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#D4A017"><title>${tg}/${bl}: ${h.v} pengunjung</title></circle>${h.v?`<text x="${p[0]}" y="${p[1]-8}">${h.v}</text>`:''}${(13-i)%3==0?`<text x="${p[0]}" y="148">${tg}/${bl}</text>`:''}`}).join('')}</svg>`};
+const muat=async()=>{try{const r=await fetch(URL_DB);if(!r.ok)throw 0;gambar(await r.json()||{})}catch(_){wadah.textContent='Kurva pengunjung belum bisa kami muat.'}};
+muat();setTimeout(muat,3000);setInterval(muat,20000)})();
+</script>
 </body>
 </html>
